@@ -1,0 +1,83 @@
+<UserControl x:Class="Lakmus.App.Views.Dialogs.AdminBookingDialogView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:adm="clr-namespace:Lakmus.App.ViewModels.Admin"
+             xmlns:b="clr-namespace:Lakmus.App.Views.Behaviors"
+             mc:Ignorable="d"
+             d:DataContext="{d:DesignInstance Type=adm:AdminBookingDialogViewModel}">
+    <StackPanel>
+        <Grid>
+            <StackPanel>
+                <TextBlock Text="Новая запись" Style="{StaticResource H2}" FontSize="22"/>
+                <TextBlock Text="Запись клиента по телефону или на ресепшене" Style="{StaticResource SecondaryText}" Margin="0,4,0,0"/>
+            </StackPanel>
+            <Button Style="{StaticResource IconButton}" Content="&#xE711;" FontSize="11" Width="32" Height="32" HorizontalAlignment="Right"
+                    VerticalAlignment="Top" Command="{Binding CancelCommand}" ToolTip="Закрыть" IsCancel="True"/>
+        </Grid>
+
+        <Border Style="{StaticResource ErrorBanner}" Margin="0,14,0,0" Visibility="{Binding Error, Converter={StaticResource HasValueToVis}}">
+            <TextBlock Text="{Binding Error}" Style="{StaticResource WrapText}" Foreground="{DynamicResource DangerBrush}" FontSize="13"/>
+        </Border>
+
+        <Grid Margin="0,16,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="18"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <StackPanel>
+                <TextBlock Text="Клиент" Style="{StaticResource FieldLabel}"/>
+                <ComboBox ItemsSource="{Binding Clients}" SelectedItem="{Binding SelectedClient}" IsEditable="True" IsTextSearchEnabled="True"
+                          TextSearch.TextPath="FullName">
+                    <ComboBox.ItemTemplate>
+                        <DataTemplate>
+                            <StackPanel>
+                                <TextBlock Text="{Binding FullName}"/>
+                                <TextBlock Text="{Binding Phone}" Style="{StaticResource CaptionText}" FontSize="11"/>
+                            </StackPanel>
+                        </DataTemplate>
+                    </ComboBox.ItemTemplate>
+                </ComboBox>
+
+                <TextBlock Text="Услуга" Style="{StaticResource FieldLabel}" Margin="2,14,0,6"/>
+                <ComboBox ItemsSource="{Binding Services}" SelectedItem="{Binding SelectedService}">
+                    <ComboBox.ItemTemplate>
+                        <DataTemplate>
+                            <TextBlock>
+                                <Run Text="{Binding Name, Mode=OneWay}"/>
+                                <Run Text="·" Foreground="{DynamicResource TextMutedBrush}"/>
+                                <Run Text="{Binding DurationMinutes, Converter={StaticResource Duration}, Mode=OneWay}" Foreground="{DynamicResource TextSecondaryBrush}"/>
+                                <Run Text="·" Foreground="{DynamicResource TextMutedBrush}"/>
+                                <Run Text="{Binding Price, StringFormat={}{0:N0} ₽, Mode=OneWay}" Foreground="{DynamicResource TextSecondaryBrush}"/>
+                            </TextBlock>
+                        </DataTemplate>
+                    </ComboBox.ItemTemplate>
+                </ComboBox>
+
+                <TextBlock Text="Мастер" Style="{StaticResource FieldLabel}" Margin="2,14,0,6"/>
+                <ComboBox ItemsSource="{Binding Masters}" SelectedItem="{Binding SelectedMaster}" DisplayMemberPath="FullName"/>
+
+                <TextBlock Text="Дата" Style="{StaticResource FieldLabel}" Margin="2,14,0,6"/>
+                <DatePicker SelectedDate="{Binding SelectedDate, Mode=TwoWay}" b:CalendarAssist.DisablePast="True"/>
+            </StackPanel>
+            <StackPanel Grid.Column="2">
+                <TextBlock Text="Свободное время" Style="{StaticResource FieldLabel}"/>
+                <ListBox Style="{StaticResource SlotList}" ItemsSource="{Binding Slots}" SelectedItem="{Binding SelectedSlot}"/>
+                <Border Style="{StaticResource SoftPanel}" Visibility="{Binding HasNoSlots, Converter={StaticResource BoolToVis}}">
+                    <TextBlock Text="На эту дату у мастера нет свободного времени (или нет смены)." Style="{StaticResource WrapText}" FontSize="13"/>
+                </Border>
+                <TextBlock Text="Выберите услугу, мастера и дату — здесь появятся свободные слоты." Style="{StaticResource WrapText}"
+                           FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}"
+                           Visibility="{Binding SlotsLoaded, Converter={StaticResource BoolToVis}, ConverterParameter=invert}"/>
+            </StackPanel>
+        </Grid>
+
+        <Border Style="{StaticResource Divider}" Margin="0,20,0,14"/>
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button Content="Отмена" Style="{StaticResource SecondaryButton}" Command="{Binding CancelCommand}" Margin="0,0,10,0"/>
+            <Button Content="Создать запись" Style="{StaticResource SageButton}" Command="{Binding CreateCommand}"/>
+        </StackPanel>
+    </StackPanel>
+</UserControl>

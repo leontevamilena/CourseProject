@@ -1,0 +1,156 @@
+<UserControl x:Class="Lakmus.App.Views.Pages.HomeView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:pub="clr-namespace:Lakmus.App.ViewModels.Public"
+             xmlns:svc="clr-namespace:Lakmus.App.Services"
+             mc:Ignorable="d"
+             d:DataContext="{d:DesignInstance Type=pub:HomeViewModel}"
+             x:Name="Root">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel>
+            <StackPanel MaxWidth="1080" Margin="44,26,44,10">
+                <!-- Hero -->
+                <Grid Margin="0,0,0,26">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="420"/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock Text="К Р А С О Т А   Н А Ч И Н А Е Т С Я   С   З А Б О Т Ы" Style="{StaticResource OverlineText}" FontSize="10"/>
+                        <TextBlock Style="{StaticResource DisplayText}" Margin="0,14,0,0">Пространство<LineBreak/>красоты</TextBlock>
+                        <TextBlock Style="{StaticResource WrapText}" Foreground="{DynamicResource TextSecondaryBrush}" MaxWidth="440"
+                                   HorizontalAlignment="Left" Margin="0,14,0,0" FontSize="15" LineHeight="23"
+                                   Text="Время замедлиться и подарить себе заботу. Бережный уход, любимые ритуалы и красота, в которой вы — настоящая."/>
+                        <StackPanel Orientation="Horizontal" Margin="0,24,0,0">
+                            <Button Content="Записаться онлайн" Style="{StaticResource PrimaryButton}" Command="{Binding BookServiceCommand}"
+                                    Padding="26,12" Margin="0,0,12,0"/>
+                            <Button Content="Все услуги" Style="{StaticResource SecondaryButton}" Command="{Binding OpenServicesCommand}" Padding="22,12"/>
+                        </StackPanel>
+                    </StackPanel>
+                    <!-- Букет: справа сверху блока заголовка (PNG обрезан по видимым границам, фон прозрачный) -->
+                    <Image Grid.Column="1" Source="/Assets/hero-flowers.png" Height="290" Stretch="Uniform"
+                           HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,-14,-8,-20"
+                           RenderOptions.BitmapScalingMode="HighQuality" IsHitTestVisible="False"/>
+                </Grid>
+
+                <!-- Наши услуги -->
+                <Grid Margin="0,10,0,16">
+                    <TextBlock Text="Наши услуги" Style="{StaticResource SerifTitle}"/>
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Bottom">
+                        <TextBlock Text="Маленькие ритуалы — большое удовольствие" Style="{StaticResource CaptionText}" VerticalAlignment="Center"/>
+                        <Button Content="Все услуги" Style="{StaticResource LinkButton}" Command="{Binding OpenServicesCommand}" Margin="14,0,0,0"
+                                FontSize="12"/>
+                    </StackPanel>
+                </Grid>
+                <ItemsControl ItemsSource="{Binding Services}" Focusable="False">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <UniformGrid Columns="3"/>
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate DataType="{x:Type svc:ServiceDto}">
+                            <Border Style="{StaticResource CardPink}" Margin="0,0,16,16" Padding="20,18">
+                                <StackPanel>
+                                    <TextBlock Text="{Binding Name}" Style="{StaticResource H3}" FontSize="16"/>
+                                    <TextBlock Text="{Binding CategoryName}" Style="{StaticResource CaptionText}" Margin="0,4,0,0"/>
+                                    <Grid Margin="0,16,0,14">
+                                        <TextBlock Text="{Binding Price, StringFormat={}{0:N0} ₽}" Style="{StaticResource PriceText}"/>
+                                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                                            <TextBlock Text="&#xE823;" Style="{StaticResource IconText}" FontSize="12"/>
+                                            <TextBlock Text="{Binding DurationMinutes, Converter={StaticResource Duration}}" Style="{StaticResource CaptionText}" Margin="5,0,0,0"/>
+                                        </StackPanel>
+                                    </Grid>
+                                    <Button Content="Записаться" Style="{StaticResource PrimaryButton}" HorizontalAlignment="Stretch"
+                                            Command="{Binding DataContext.BookServiceCommand, ElementName=Root}" CommandParameter="{Binding}"/>
+                                </StackPanel>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+
+                <!-- Наши мастера -->
+                <Grid Margin="0,16,0,16">
+                    <TextBlock Text="Наши мастера" Style="{StaticResource SerifTitle}"/>
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Bottom">
+                        <TextBlock Text="Внимательные руки. Тонкое чувство красоты." Style="{StaticResource CaptionText}" VerticalAlignment="Center"/>
+                        <Button Content="Все мастера" Style="{StaticResource LinkButton}" Command="{Binding OpenMastersCommand}" Margin="14,0,0,0"
+                                FontSize="12"/>
+                    </StackPanel>
+                </Grid>
+                <ItemsControl ItemsSource="{Binding Masters}" Focusable="False">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <UniformGrid Columns="3"/>
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate DataType="{x:Type svc:MasterDto}">
+                            <Button Margin="0,0,16,16" Cursor="Hand" Command="{Binding DataContext.BookMasterCommand, ElementName=Root}"
+                                    CommandParameter="{Binding}" ToolTip="Записаться к мастеру">
+                                <Button.Template>
+                                    <ControlTemplate TargetType="Button">
+                                        <Border x:Name="bd" Style="{StaticResource CardCream}" Padding="18">
+                                            <ContentPresenter/>
+                                        </Border>
+                                        <ControlTemplate.Triggers>
+                                            <Trigger Property="IsMouseOver" Value="True">
+                                                <Setter TargetName="bd" Property="Background" Value="{DynamicResource SurfaceBrush}"/>
+                                            </Trigger>
+                                        </ControlTemplate.Triggers>
+                                    </ControlTemplate>
+                                </Button.Template>
+                                <StackPanel Orientation="Horizontal">
+                                    <ContentControl Style="{StaticResource Avatar}" Content="{Binding FullName}" Width="62" Height="62" FontSize="20"/>
+                                    <StackPanel Margin="16,0,0,0" VerticalAlignment="Center">
+                                        <TextBlock Text="{Binding FullName}" Style="{StaticResource SerifSubtitle}"/>
+                                        <TextBlock Text="{Binding Specialization}" Style="{StaticResource CaptionText}" Margin="0,4,0,0"/>
+                                    </StackPanel>
+                                </StackPanel>
+                            </Button>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </StackPanel>
+
+            <!-- Подвал -->
+            <Border BorderBrush="{DynamicResource BorderStrongBrush}" BorderThickness="0,1,0,0" Margin="0,16,0,0" Padding="44,22">
+                <Grid MaxWidth="1080">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="1.2*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel>
+                        <TextBlock Text="Л А К М У С" Style="{StaticResource BrandText}" FontSize="20"/>
+                        <TextBlock Text="Ваша красота. Ваше время." Style="{StaticResource CaptionText}" Margin="0,4,0,0"/>
+                    </StackPanel>
+                    <StackPanel Grid.Column="1" Orientation="Horizontal">
+                        <TextBlock Text="&#xE707;" Style="{StaticResource IconText}" Margin="0,0,10,0" VerticalAlignment="Top"/>
+                        <StackPanel>
+                            <TextBlock Text="ЖДЁМ ВАС" Style="{StaticResource OverlineText}" FontSize="10"/>
+                            <TextBlock Text="{Binding Address}" FontSize="13" Margin="0,3,0,0"/>
+                        </StackPanel>
+                    </StackPanel>
+                    <StackPanel Grid.Column="2" Orientation="Horizontal">
+                        <TextBlock Text="&#xE717;" Style="{StaticResource IconText}" Margin="0,0,10,0" VerticalAlignment="Top"/>
+                        <StackPanel>
+                            <TextBlock Text="НА СВЯЗИ" Style="{StaticResource OverlineText}" FontSize="10"/>
+                            <TextBlock Text="{Binding Phone}" FontSize="13" Margin="0,3,0,0"/>
+                        </StackPanel>
+                    </StackPanel>
+                    <StackPanel Grid.Column="3" Orientation="Horizontal">
+                        <TextBlock Text="&#xE823;" Style="{StaticResource IconText}" Margin="0,0,10,0" VerticalAlignment="Top"/>
+                        <StackPanel>
+                            <TextBlock Text="РЕЖИМ РАБОТЫ" Style="{StaticResource OverlineText}" FontSize="10"/>
+                            <TextBlock Text="{Binding Hours}" FontSize="13" Margin="0,3,0,0"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Grid>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

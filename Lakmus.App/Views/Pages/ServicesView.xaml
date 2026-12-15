@@ -1,0 +1,80 @@
+<UserControl x:Class="Lakmus.App.Views.Pages.ServicesView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:pub="clr-namespace:Lakmus.App.ViewModels.Public"
+             xmlns:svc="clr-namespace:Lakmus.App.Services"
+             mc:Ignorable="d"
+             d:DataContext="{d:DesignInstance Type=pub:ServicesViewModel}"
+             x:Name="Root">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel MaxWidth="1080" Margin="44,28,44,32">
+            <TextBlock Text="У С Л У Г И   С А Л О Н А" Style="{StaticResource OverlineText}" FontSize="10"/>
+            <TextBlock Text="Каталог услуг" Style="{StaticResource SerifTitle}" FontSize="40" Margin="0,8,0,4"/>
+            <TextBlock Text="Цены указаны за процедуру. Длительность — ориентировочная, с учётом консультации."
+                       Style="{StaticResource SecondaryText}" Margin="0,0,0,20"/>
+
+            <ListBox Style="{StaticResource ChipList}" ItemsSource="{Binding Categories}" SelectedItem="{Binding SelectedCategory}"
+                     DisplayMemberPath="Name" Margin="0,0,0,14"/>
+
+            <ItemsControl ItemsSource="{Binding Groups}" Focusable="False">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate DataType="{x:Type pub:ServiceGroup}">
+                        <StackPanel Margin="0,10,0,6">
+                            <Grid Margin="0,0,16,14">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="{Binding Name}" Style="{StaticResource SerifSubtitle}" FontSize="24"/>
+                                <Border Grid.Column="1" Style="{StaticResource Chip}" Margin="10,0,0,0">
+                                    <TextBlock Text="{Binding Count}" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}"/>
+                                </Border>
+                                <Border Grid.Column="2" Height="1" Background="{DynamicResource BorderStrongBrush}" Margin="16,0,0,0" VerticalAlignment="Center"/>
+                            </Grid>
+                            <ItemsControl ItemsSource="{Binding Services}" Focusable="False">
+                                <ItemsControl.ItemsPanel>
+                                    <ItemsPanelTemplate>
+                                        <UniformGrid Columns="3"/>
+                                    </ItemsPanelTemplate>
+                                </ItemsControl.ItemsPanel>
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate DataType="{x:Type svc:ServiceDto}">
+                                        <Border Style="{StaticResource CardPink}" Margin="0,0,16,16" Padding="20,18">
+                                            <Grid>
+                                                <Grid.RowDefinitions>
+                                                    <RowDefinition Height="Auto"/>
+                                                    <RowDefinition Height="*"/>
+                                                    <RowDefinition Height="Auto"/>
+                                                    <RowDefinition Height="Auto"/>
+                                                </Grid.RowDefinitions>
+                                                <TextBlock Text="{Binding Name}" Style="{StaticResource H3}" FontSize="16" TextWrapping="Wrap"/>
+                                                <TextBlock Grid.Row="1" Text="{Binding CategoryName}" Style="{StaticResource CaptionText}" Margin="0,4,0,0"/>
+                                                <Grid Grid.Row="2" Margin="0,16,0,14">
+                                                    <TextBlock Text="{Binding Price, StringFormat={}{0:N0} ₽}" Style="{StaticResource PriceText}"/>
+                                                    <Border Style="{StaticResource Chip}" HorizontalAlignment="Right">
+                                                        <StackPanel Orientation="Horizontal">
+                                                            <TextBlock Text="&#xE823;" Style="{StaticResource IconText}" FontSize="11"/>
+                                                            <TextBlock Text="{Binding DurationMinutes, Converter={StaticResource Duration}}" FontSize="12" Margin="5,0,0,0"/>
+                                                        </StackPanel>
+                                                    </Border>
+                                                </Grid>
+                                                <Button Grid.Row="3" Content="Записаться" Style="{StaticResource PrimaryButton}" HorizontalAlignment="Stretch"
+                                                        Command="{Binding DataContext.BookCommand, ElementName=Root}" CommandParameter="{Binding}"/>
+                                            </Grid>
+                                        </Border>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </StackPanel>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+
+            <TextBlock Text="Услуги скоро появятся." Style="{StaticResource SecondaryText}" HorizontalAlignment="Center" Margin="0,40"
+                       Visibility="{Binding IsEmpty, Converter={StaticResource BoolToVis}}"/>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

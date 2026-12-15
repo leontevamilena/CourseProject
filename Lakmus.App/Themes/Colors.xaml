@@ -1,0 +1,100 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- ===== Базовые цвета палитры салона ===== -->
+    <Color x:Key="BackgroundColor">#F6E5E7</Color>
+    <Color x:Key="AccentColor">#E69B97</Color>
+    <Color x:Key="AccentSoftColor">#EFC0BC</Color>
+    <Color x:Key="SageColor">#A0AB89</Color>
+    <Color x:Key="SageDarkColor">#828C6A</Color>
+    <Color x:Key="ShadowColor">#7A4A4E</Color>
+
+    <!-- ===== Фоны и поверхности ===== -->
+    <SolidColorBrush x:Key="BackgroundBrush" Color="#F6E5E7"/>
+    <SolidColorBrush x:Key="BackgroundAltBrush" Color="#F3DCDF"/>
+    <SolidColorBrush x:Key="SurfaceBrush" Color="#FFFFFF"/>
+    <SolidColorBrush x:Key="SurfaceCreamBrush" Color="#FFF8F6"/>
+    <SolidColorBrush x:Key="SurfaceMutedBrush" Color="#FBF1F2"/>
+    <SolidColorBrush x:Key="OverlayBrush" Color="#664A3A3C"/>
+
+    <!-- ===== Акценты ===== -->
+    <SolidColorBrush x:Key="AccentBrush" Color="#E69B97"/>
+    <SolidColorBrush x:Key="AccentHoverBrush" Color="#DD8A86"/>
+    <SolidColorBrush x:Key="AccentPressedBrush" Color="#CF7772"/>
+    <SolidColorBrush x:Key="AccentSoftBrush" Color="#EFC0BC"/>
+    <SolidColorBrush x:Key="AccentSofterBrush" Color="#F7DCDA"/>
+    <SolidColorBrush x:Key="AccentTextBrush" Color="#B45F5A"/>
+    <SolidColorBrush x:Key="OnAccentBrush" Color="#3E2C2E"/>
+
+    <!-- ===== Шалфей ===== -->
+    <SolidColorBrush x:Key="SageBrush" Color="#A0AB89"/>
+    <SolidColorBrush x:Key="SageHoverBrush" Color="#B0BA9A"/>
+    <SolidColorBrush x:Key="SageDarkBrush" Color="#828C6A"/>
+    <SolidColorBrush x:Key="SageDeepBrush" Color="#56603F"/>
+    <SolidColorBrush x:Key="SageSoftBrush" Color="#E5E9DB"/>
+    <SolidColorBrush x:Key="SageTextBrush" Color="#5E6847"/>
+
+    <!-- ===== Боковое меню ===== -->
+    <SolidColorBrush x:Key="SideMenuBrush" Color="#A0AB89"/>
+    <SolidColorBrush x:Key="SideMenuTextBrush" Color="#323A27"/>
+    <SolidColorBrush x:Key="SideMenuHoverBrush" Color="#B1BB9C"/>
+    <SolidColorBrush x:Key="SideMenuActiveBrush" Color="#FBF1F2"/>
+    <SolidColorBrush x:Key="SideMenuCardBrush" Color="#B3BD9E"/>
+
+    <!-- ===== Текст ===== -->
+    <SolidColorBrush x:Key="TextPrimaryBrush" Color="#4A3A3C"/>
+    <SolidColorBrush x:Key="TextSecondaryBrush" Color="#8A7779"/>
+    <SolidColorBrush x:Key="TextMutedBrush" Color="#B5A3A5"/>
+    <SolidColorBrush x:Key="TextOnDarkBrush" Color="#FFFFFF"/>
+
+    <!-- ===== Линии ===== -->
+    <SolidColorBrush x:Key="BorderBrush" Color="#EAD2D5"/>
+    <SolidColorBrush x:Key="BorderStrongBrush" Color="#D9B7BA"/>
+    <SolidColorBrush x:Key="DividerBrush" Color="#EEDCDE"/>
+    <SolidColorBrush x:Key="GridLineBrush" Color="#F1E3E5"/>
+
+    <!-- ===== Состояния ===== -->
+    <SolidColorBrush x:Key="DangerBrush" Color="#C25B57"/>
+    <SolidColorBrush x:Key="DangerHoverBrush" Color="#AF4C48"/>
+    <SolidColorBrush x:Key="DangerSoftBrush" Color="#F8DEDC"/>
+    <SolidColorBrush x:Key="WarningSoftBrush" Color="#EFE5D2"/>
+    <SolidColorBrush x:Key="WarningTextBrush" Color="#8E7343"/>
+    <SolidColorBrush x:Key="NeutralSoftBrush" Color="#EEE7E8"/>
+    <SolidColorBrush x:Key="DisabledBrush" Color="#E9DDDE"/>
+    <SolidColorBrush x:Key="DisabledTextBrush" Color="#B8AAAC"/>
+
+    <!-- ===== Статусы записей ===== -->
+    <SolidColorBrush x:Key="StatusConfirmedBrush" Color="#F7DCDA"/>
+    <SolidColorBrush x:Key="StatusConfirmedTextBrush" Color="#B45F5A"/>
+    <SolidColorBrush x:Key="StatusCompletedBrush" Color="#E5E9DB"/>
+    <SolidColorBrush x:Key="StatusCompletedTextBrush" Color="#5E6847"/>
+    <SolidColorBrush x:Key="StatusCancelledBrush" Color="#EEE7E8"/>
+    <SolidColorBrush x:Key="StatusCancelledTextBrush" Color="#9A8B8D"/>
+
+    <!-- Блоки сетки расписания -->
+    <SolidColorBrush x:Key="BlockConfirmedBrush" Color="#F8E0DE"/>
+    <SolidColorBrush x:Key="BlockConfirmedEdgeBrush" Color="#E69B97"/>
+    <SolidColorBrush x:Key="BlockCompletedBrush" Color="#E3E8D8"/>
+    <SolidColorBrush x:Key="BlockCompletedEdgeBrush" Color="#A0AB89"/>
+    <SolidColorBrush x:Key="BlockCancelledBrush" Color="#F1ECEC"/>
+    <SolidColorBrush x:Key="BlockCancelledEdgeBrush" Color="#C9BDBE"/>
+    <SolidColorBrush x:Key="ShiftAreaBrush" Color="#FFFDFC"/>
+    <SolidColorBrush x:Key="OffShiftAreaBrush" Color="#FAF1F2"/>
+
+    <!-- ===== Аватары (по хешу имени) ===== -->
+    <SolidColorBrush x:Key="Avatar0Brush" Color="#EFC0BC"/>
+    <SolidColorBrush x:Key="Avatar1Brush" Color="#C9D1B6"/>
+    <SolidColorBrush x:Key="Avatar2Brush" Color="#E8D3BF"/>
+    <SolidColorBrush x:Key="Avatar3Brush" Color="#E6B7C3"/>
+    <SolidColorBrush x:Key="Avatar4Brush" Color="#D7C6D9"/>
+    <SolidColorBrush x:Key="Avatar5Brush" Color="#BFD3CC"/>
+    <SolidColorBrush x:Key="AvatarTextBrush" Color="#5A4144"/>
+
+    <!-- ===== Диаграмма популярных услуг ===== -->
+    <SolidColorBrush x:Key="Chart0Brush" Color="#E69B97"/>
+    <SolidColorBrush x:Key="Chart1Brush" Color="#A0AB89"/>
+    <SolidColorBrush x:Key="Chart2Brush" Color="#C9AE94"/>
+    <SolidColorBrush x:Key="Chart3Brush" Color="#EFC0BC"/>
+    <SolidColorBrush x:Key="Chart4Brush" Color="#828C6A"/>
+    <SolidColorBrush x:Key="Chart5Brush" Color="#D9B7BA"/>
+</ResourceDictionary>

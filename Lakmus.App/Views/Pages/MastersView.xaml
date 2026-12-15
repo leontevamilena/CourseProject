@@ -1,0 +1,102 @@
+<UserControl x:Class="Lakmus.App.Views.Pages.MastersView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:pub="clr-namespace:Lakmus.App.ViewModels.Public"
+             xmlns:b="clr-namespace:Lakmus.App.Views.Behaviors"
+             mc:Ignorable="d"
+             d:DataContext="{d:DesignInstance Type=pub:MastersViewModel}"
+             x:Name="Root">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel MaxWidth="1080" Margin="44,28,44,32">
+            <Grid Margin="0,0,0,22">
+                <StackPanel>
+                    <TextBlock Text="К О М А Н Д А   С А Л О Н А" Style="{StaticResource OverlineText}" FontSize="10"/>
+                    <TextBlock Text="Наши мастера" Style="{StaticResource SerifTitle}" FontSize="40" Margin="0,8,0,4"/>
+                    <TextBlock Text="Выберите дату — покажем свободное время каждого мастера. Нажмите на время, чтобы записаться."
+                               Style="{StaticResource SecondaryText}"/>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Bottom">
+                    <Button Style="{StaticResource IconButtonFilled}" Content="&#xE76B;" Command="{Binding PrevDayCommand}" ToolTip="Предыдущий день"/>
+                    <DatePicker Width="170" Margin="8,0" SelectedDate="{Binding SelectedDate, Mode=TwoWay}" b:CalendarAssist.DisablePast="True"/>
+                    <Button Style="{StaticResource IconButtonFilled}" Content="&#xE76C;" Command="{Binding NextDayCommand}" ToolTip="Следующий день"/>
+                </StackPanel>
+            </Grid>
+
+            <ItemsControl ItemsSource="{Binding Masters}" Focusable="False">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <UniformGrid Columns="2"/>
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate DataType="{x:Type pub:MasterCardViewModel}">
+                        <Border Style="{StaticResource CardCream}" Margin="0,0,18,18">
+                            <StackPanel>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <ContentControl Style="{StaticResource Avatar}" Content="{Binding FullName}" Width="60" Height="60" FontSize="20"/>
+                                    <StackPanel Grid.Column="1" Margin="16,0,0,0" VerticalAlignment="Center">
+                                        <TextBlock Text="{Binding FullName}" Style="{StaticResource SerifSubtitle}" FontSize="24"/>
+                                        <TextBlock Text="{Binding Specialization}" Style="{StaticResource CaptionText}" Margin="0,2,0,0"/>
+                                    </StackPanel>
+                                </Grid>
+
+                                <TextBlock Text="Услуга" Style="{StaticResource FieldLabel}" Margin="2,18,0,6"/>
+                                <ComboBox ItemsSource="{Binding Services}" SelectedItem="{Binding SelectedService}"
+                                          IsEnabled="{Binding HasServices}">
+                                    <ComboBox.ItemTemplate>
+                                        <DataTemplate>
+                                            <TextBlock>
+                                                <Run Text="{Binding Name, Mode=OneWay}"/>
+                                                <Run Text="·" Foreground="{DynamicResource TextMutedBrush}"/>
+                                                <Run Text="{Binding Price, StringFormat={}{0:N0} ₽, Mode=OneWay}" Foreground="{DynamicResource TextSecondaryBrush}"/>
+                                            </TextBlock>
+                                        </DataTemplate>
+                                    </ComboBox.ItemTemplate>
+                                </ComboBox>
+
+                                <TextBlock Text="Свободное время" Style="{StaticResource FieldLabel}" Margin="2,16,0,8"/>
+                                <Grid MinHeight="44">
+                                    <ItemsControl ItemsSource="{Binding Slots}" Focusable="False">
+                                        <ItemsControl.ItemsPanel>
+                                            <ItemsPanelTemplate>
+                                                <WrapPanel/>
+                                            </ItemsPanelTemplate>
+                                        </ItemsControl.ItemsPanel>
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate DataType="{x:Type pub:SlotOption}">
+                                                <Button Content="{Binding Time}" ContentStringFormat="HH:mm" Style="{StaticResource SecondaryButton}"
+                                                        BorderBrush="{DynamicResource BorderBrush}" Background="{DynamicResource SurfaceBrush}"
+                                                        FontWeight="Normal" Padding="14,8" Margin="0,0,8,8" MinWidth="72"
+                                                        ToolTip="Записаться на это время"
+                                                        Command="{Binding DataContext.BookSlotCommand, ElementName=Root}" CommandParameter="{Binding}"/>
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+                                    <TextBlock Text="{Binding SlotsMessage}" Style="{StaticResource SecondaryText}" VerticalAlignment="Center"
+                                               Visibility="{Binding SlotsMessage, Converter={StaticResource HasValueToVis}}"/>
+                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center"
+                                                Visibility="{Binding IsLoading, Converter={StaticResource BoolToVis}}">
+                                        <ContentControl Style="{StaticResource Spinner}" Width="18" Height="18"/>
+                                        <TextBlock Text="Ищем свободное время…" Style="{StaticResource SecondaryText}" Margin="10,0,0,0"/>
+                                    </StackPanel>
+                                </Grid>
+
+                                <Button Content="Записаться к мастеру" Style="{StaticResource PrimaryButton}" HorizontalAlignment="Left" Margin="0,8,0,0"
+                                        Command="{Binding DataContext.BookMasterCommand, ElementName=Root}" CommandParameter="{Binding}"/>
+                            </StackPanel>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+
+            <TextBlock Text="Список мастеров пока пуст." Style="{StaticResource SecondaryText}" HorizontalAlignment="Center" Margin="0,40"
+                       Visibility="{Binding IsEmpty, Converter={StaticResource BoolToVis}}"/>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

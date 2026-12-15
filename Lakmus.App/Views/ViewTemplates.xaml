@@ -1,0 +1,46 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:pub="clr-namespace:Lakmus.App.ViewModels.Public"
+                    xmlns:cli="clr-namespace:Lakmus.App.ViewModels.Client"
+                    xmlns:mst="clr-namespace:Lakmus.App.ViewModels.Master"
+                    xmlns:adm="clr-namespace:Lakmus.App.ViewModels.Admin"
+                    xmlns:sh="clr-namespace:Lakmus.App.ViewModels.Shared"
+                    xmlns:vm="clr-namespace:Lakmus.App.ViewModels"
+                    xmlns:pages="clr-namespace:Lakmus.App.Views.Pages"
+                    xmlns:dlg="clr-namespace:Lakmus.App.Views.Dialogs"
+                    xmlns:ctl="clr-namespace:Lakmus.App.Views.Controls">
+
+    <!-- Экраны: ViewModel → View -->
+    <DataTemplate DataType="{x:Type pub:HomeViewModel}"><pages:HomeView/></DataTemplate>
+    <DataTemplate DataType="{x:Type pub:ServicesViewModel}"><pages:ServicesView/></DataTemplate>
+    <DataTemplate DataType="{x:Type pub:MastersViewModel}"><pages:MastersView/></DataTemplate>
+    <DataTemplate DataType="{x:Type pub:ContactsViewModel}"><pages:ContactsView/></DataTemplate>
+    <DataTemplate DataType="{x:Type pub:LoginViewModel}"><pages:LoginView/></DataTemplate>
+    <DataTemplate DataType="{x:Type pub:RegisterViewModel}"><pages:RegisterView/></DataTemplate>
+    <DataTemplate DataType="{x:Type pub:BookingViewModel}"><pages:BookingView/></DataTemplate>
+
+    <DataTemplate DataType="{x:Type cli:MyAppointmentsViewModel}"><pages:MyAppointmentsView/></DataTemplate>
+    <DataTemplate DataType="{x:Type cli:ProfileViewModel}"><pages:ProfileView/></DataTemplate>
+
+    <DataTemplate DataType="{x:Type mst:MasterScheduleViewModel}"><pages:MasterScheduleView/></DataTemplate>
+    <DataTemplate DataType="{x:Type mst:MasterAppointmentsViewModel}"><pages:MasterAppointmentsView/></DataTemplate>
+
+    <DataTemplate DataType="{x:Type adm:AdminDashboardViewModel}"><pages:AdminDashboardView/></DataTemplate>
+    <DataTemplate DataType="{x:Type adm:AdminCalendarViewModel}"><pages:AdminCalendarView/></DataTemplate>
+    <DataTemplate DataType="{x:Type adm:ClientsViewModel}"><pages:ClientsView/></DataTemplate>
+    <DataTemplate DataType="{x:Type adm:StaffViewModel}"><pages:StaffView/></DataTemplate>
+    <DataTemplate DataType="{x:Type adm:ShiftsViewModel}"><pages:ShiftsView/></DataTemplate>
+    <DataTemplate DataType="{x:Type adm:AdminServicesViewModel}"><pages:AdminServicesView/></DataTemplate>
+
+    <!-- Диалоги -->
+    <DataTemplate DataType="{x:Type vm:MessageDialogViewModel}"><dlg:MessageDialogView/></DataTemplate>
+    <DataTemplate DataType="{x:Type sh:RescheduleDialogViewModel}"><dlg:RescheduleDialogView/></DataTemplate>
+    <DataTemplate DataType="{x:Type adm:PromptDialogViewModel}"><dlg:PromptDialogView/></DataTemplate>
+    <DataTemplate DataType="{x:Type adm:AdminBookingDialogViewModel}"><dlg:AdminBookingDialogView/></DataTemplate>
+    <DataTemplate DataType="{x:Type adm:MasterEditDialogViewModel}"><dlg:MasterEditDialogView/></DataTemplate>
+    <DataTemplate DataType="{x:Type adm:ShiftEditDialogViewModel}"><dlg:ShiftEditDialogView/></DataTemplate>
+    <DataTemplate DataType="{x:Type adm:ServiceEditDialogViewModel}"><dlg:ServiceEditDialogView/></DataTemplate>
+
+    <!-- Сетка расписания -->
+    <DataTemplate DataType="{x:Type sh:ScheduleBoardViewModel}"><ctl:ScheduleBoardView/></DataTemplate>
+</ResourceDictionary>

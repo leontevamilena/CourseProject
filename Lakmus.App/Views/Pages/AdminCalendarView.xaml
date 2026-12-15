@@ -1,0 +1,146 @@
+<UserControl x:Class="Lakmus.App.Views.Pages.AdminCalendarView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:adm="clr-namespace:Lakmus.App.ViewModels.Admin"
+             xmlns:cli="clr-namespace:Lakmus.App.ViewModels.Client"
+             xmlns:b="clr-namespace:Lakmus.App.Views.Behaviors"
+             mc:Ignorable="d"
+             d:DataContext="{d:DesignInstance Type=adm:AdminCalendarViewModel}"
+             x:Name="Root">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <Border Style="{StaticResource PageHeaderBand}">
+            <Grid>
+                <StackPanel>
+                    <TextBlock Text="Управление салоном / Журнал записи" Style="{StaticResource CaptionText}" Foreground="{DynamicResource OnAccentBrush}"/>
+                    <TextBlock Text="Календарь" Style="{StaticResource H1}" Margin="0,2,0,0"/>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                    <Button Content="Сегодня" Style="{StaticResource SecondaryButton}" Command="{Binding TodayCommand}" Padding="14,8" Margin="0,0,10,0"/>
+                    <Button Style="{StaticResource IconButtonFilled}" Content="&#xE76B;" Command="{Binding PrevDayCommand}" ToolTip="Предыдущий день"/>
+                    <DatePicker Width="160" Margin="8,0" SelectedDate="{Binding SelectedDate, Mode=TwoWay}"/>
+                    <Button Style="{StaticResource IconButtonFilled}" Content="&#xE76C;" Command="{Binding NextDayCommand}" ToolTip="Следующий день"
+                            Margin="0,0,14,0"/>
+                    <Button Content="Новая запись" b:Ui.Icon="&#xE710;" Style="{StaticResource SecondaryButton}" Command="{Binding NewAppointmentCommand}"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <Grid Grid.Row="1" Margin="28,18,28,22">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <Grid Grid.ColumnSpan="2" Margin="0,0,0,14">
+                <StackPanel>
+                    <TextBlock Text="{Binding DateTitle}" Style="{StaticResource H2}"/>
+                    <TextBlock Text="{Binding Summary}" Style="{StaticResource CaptionText}" Margin="0,2,0,0"/>
+                </StackPanel>
+                <Border HorizontalAlignment="Right" VerticalAlignment="Center" Background="{DynamicResource SurfaceCreamBrush}" CornerRadius="12" Padding="3">
+                    <StackPanel Orientation="Horizontal">
+                        <Button Content="Сетка" Style="{StaticResource SegmentButton}" b:Ui.IsActive="{Binding IsGridMode}"
+                                Command="{Binding ShowGridCommand}" b:Ui.Icon="&#xE8A9;" Margin="0,0,3,0"/>
+                        <Button Content="Список" Style="{StaticResource SegmentButton}" b:Ui.IsActive="{Binding IsListMode}"
+                                Command="{Binding ShowListCommand}" b:Ui.Icon="&#xE8FD;"/>
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <!-- Сетка -->
+            <Border Grid.Row="1" Style="{StaticResource Card}" Padding="16,14"
+                    Visibility="{Binding IsGridMode, Converter={StaticResource BoolToVis}}">
+                <ContentControl Content="{Binding Board}" Focusable="False"/>
+            </Border>
+
+            <!-- Список -->
+            <Border Grid.Row="1" Style="{StaticResource Card}" Padding="10,6"
+                    Visibility="{Binding IsListMode, Converter={StaticResource BoolToVis}}">
+                <Grid>
+                    <DataGrid ItemsSource="{Binding DayAppointments}" SelectedItem="{Binding Selected, Mode=TwoWay}">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Время" Binding="{Binding RangeText, Mode=OneWay}" Width="110"/>
+                            <DataGridTextColumn Header="Мастер" Binding="{Binding Dto.MasterName, Mode=OneWay}" Width="*"/>
+                            <DataGridTemplateColumn Header="Клиент" Width="1.2*">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate DataType="{x:Type cli:AppointmentItem}">
+                                        <StackPanel Margin="0,6">
+                                            <TextBlock Text="{Binding Dto.ClientName}" FontWeight="SemiBold"/>
+                                            <TextBlock Text="{Binding Dto.ClientPhone}" Style="{StaticResource CaptionText}"/>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                            <DataGridTextColumn Header="Услуга" Binding="{Binding Dto.ServiceName, Mode=OneWay}" Width="1.2*"/>
+                            <DataGridTextColumn Header="Цена" Binding="{Binding Dto.Price, Mode=OneWay, StringFormat={}{0:N0} ₽}" Width="90"/>
+                            <DataGridTemplateColumn Header="Статус" Width="130">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate DataType="{x:Type cli:AppointmentItem}">
+                                        <ContentControl Style="{StaticResource StatusChip}" Content="{Binding Dto.Status}"/>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                    <TextBlock Text="На этот день записей нет." Style="{StaticResource SecondaryText}" HorizontalAlignment="Center"
+                               VerticalAlignment="Center" Visibility="{Binding IsEmpty, Converter={StaticResource BoolToVis}}"/>
+                </Grid>
+            </Border>
+
+            <!-- Детали записи -->
+            <Border Grid.Row="1" Grid.Column="1" Width="300" Style="{StaticResource Card}" Margin="18,0,0,0" Padding="20,18"
+                    VerticalAlignment="Top" Visibility="{Binding HasSelected, Converter={StaticResource BoolToVis}}">
+                <StackPanel>
+                    <Grid>
+                        <TextBlock Text="Запись" Style="{StaticResource H2}"/>
+                        <Button Style="{StaticResource IconButton}" Content="&#xE711;" FontSize="10" Width="28" Height="28"
+                                HorizontalAlignment="Right" Command="{Binding CloseDetailsCommand}" ToolTip="Закрыть"/>
+                    </Grid>
+                    <ContentControl Style="{StaticResource StatusChip}" Content="{Binding Selected.Dto.Status}" Margin="0,8,0,14"/>
+
+                    <TextBlock Text="{Binding Selected.Dto.ServiceName}" Style="{StaticResource H3}" FontSize="16" TextWrapping="Wrap"/>
+                    <TextBlock Style="{StaticResource SecondaryText}" Margin="0,4,0,0">
+                        <Run Text="{Binding Selected.DateText, Mode=OneWay}"/><Run Text=", "/><Run Text="{Binding Selected.RangeText, Mode=OneWay}"/>
+                    </TextBlock>
+                    <TextBlock Text="{Binding Selected.Dto.Price, StringFormat={}{0:N0} ₽}" Style="{StaticResource PriceText}" FontSize="24" Margin="0,6,0,0"/>
+
+                    <Border Style="{StaticResource Divider}"/>
+                    <TextBlock Text="КЛИЕНТ" Style="{StaticResource OverlineText}" FontSize="10"/>
+                    <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+                        <ContentControl Style="{StaticResource Avatar}" Content="{Binding Selected.Dto.ClientName}" Width="34" Height="34" FontSize="12"/>
+                        <StackPanel Margin="10,0,0,0" VerticalAlignment="Center">
+                            <TextBlock Text="{Binding Selected.Dto.ClientName}" FontWeight="SemiBold" MaxWidth="200"/>
+                            <TextBlock Text="{Binding Selected.Dto.ClientPhone}" Style="{StaticResource CaptionText}"/>
+                        </StackPanel>
+                    </StackPanel>
+                    <TextBlock Text="МАСТЕР" Style="{StaticResource OverlineText}" FontSize="10" Margin="0,14,0,0"/>
+                    <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+                        <ContentControl Style="{StaticResource Avatar}" Content="{Binding Selected.Dto.MasterName}" Width="34" Height="34" FontSize="12"/>
+                        <TextBlock Text="{Binding Selected.Dto.MasterName}" FontWeight="SemiBold" Margin="10,0,0,0" VerticalAlignment="Center"/>
+                    </StackPanel>
+
+                    <Border Style="{StaticResource Divider}"/>
+                    <StackPanel Visibility="{Binding Selected.IsUpcoming, Converter={StaticResource BoolToVis}}">
+                        <Button Content="Перенести" b:Ui.Icon="&#xE787;" Style="{StaticResource SecondaryButton}" HorizontalAlignment="Stretch"
+                                Command="{Binding RescheduleCommand}" Margin="0,0,0,8"/>
+                        <Button Content="Отменить запись" Style="{StaticResource DangerButton}" HorizontalAlignment="Stretch"
+                                Command="{Binding CancelCommand}"/>
+                    </StackPanel>
+                    <Button Content="Услуга оказана" b:Ui.Icon="&#xE73E;" Style="{StaticResource SageButton}" HorizontalAlignment="Stretch"
+                            Command="{Binding CompleteCommand}"
+                            Visibility="{Binding Selected.CanComplete, Converter={StaticResource BoolToVis}}"/>
+                </StackPanel>
+            </Border>
+        </Grid>
+    </Grid>
+</UserControl>

@@ -1,0 +1,223 @@
+<Window x:Class="Lakmus.App.Views.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:b="clr-namespace:Lakmus.App.Views.Behaviors"
+        xmlns:vm="clr-namespace:Lakmus.App.ViewModels"
+        mc:Ignorable="d"
+        d:DataContext="{d:DesignInstance Type=vm:MainViewModel}"
+        Title="Лакмус — салон красоты"
+        Icon="/Assets/app.ico"
+        Width="1280" Height="800" MinWidth="1100" MinHeight="700"
+        WindowStartupLocation="CenterScreen"
+        Background="{DynamicResource BackgroundBrush}"
+        FontFamily="{StaticResource SansFont}"
+        Foreground="{DynamicResource TextPrimaryBrush}"
+        TextOptions.TextFormattingMode="Display"
+        UseLayoutRounding="True">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- ===== Боковое меню (мастер / администратор) ===== -->
+        <Border Grid.RowSpan="2" Width="244" Background="{DynamicResource SideMenuBrush}" Padding="18,26,18,18"
+                Visibility="{Binding IsSideLayout, Converter={StaticResource BoolToVis}}">
+            <DockPanel LastChildFill="True">
+                <StackPanel DockPanel.Dock="Top" Margin="8,0,0,30">
+                    <StackPanel Orientation="Horizontal">
+                        <Image Source="/Assets/peony.png" Width="28" Height="28" Margin="-4,0,7,0" VerticalAlignment="Center"
+                               RenderOptions.BitmapScalingMode="HighQuality"/>
+                        <TextBlock Text="ЛАКМУС" Style="{StaticResource BrandText}" FontSize="26"
+                                   Foreground="{DynamicResource SideMenuTextBrush}"/>
+                    </StackPanel>
+                    <TextBlock Text="САЛОН КРАСОТЫ" Style="{StaticResource OverlineText}" Margin="31,2,0,0"
+                               Foreground="{DynamicResource SideMenuTextBrush}" Opacity="0.75"/>
+                </StackPanel>
+
+                <StackPanel DockPanel.Dock="Bottom">
+                    <Border Background="{DynamicResource SideMenuCardBrush}" CornerRadius="14" Padding="12" Margin="0,0,0,10">
+                        <StackPanel>
+                            <TextBlock Text="&#xE8BD;" Style="{StaticResource IconText}" Foreground="{DynamicResource SideMenuTextBrush}"
+                                       FontSize="18" Margin="0,0,0,6"/>
+                            <TextBlock Text="Всегда на связи" Style="{StaticResource H3}" Foreground="{DynamicResource SideMenuTextBrush}"/>
+                            <TextBlock Text="Поддержка салона: +7 (495) 123-45-67" Style="{StaticResource WrapText}" FontSize="12"
+                                       Foreground="{DynamicResource SideMenuTextBrush}" Opacity="0.85" Margin="0,4,0,0"/>
+                        </StackPanel>
+                    </Border>
+                    <Button Command="{Binding OpenProfileCommand}" Style="{StaticResource SideNavButton}"
+                            b:Ui.IsActive="{Binding IsProfileActive}" ToolTip="Профиль">
+                        <StackPanel Orientation="Horizontal" Margin="-30,0,0,0">
+                            <ContentControl Style="{StaticResource Avatar}" Content="{Binding UserName}" Width="36" Height="36" FontSize="13"/>
+                            <StackPanel Margin="10,0,0,0" VerticalAlignment="Center" MaxWidth="140">
+                                <TextBlock Text="{Binding UserName}" FontWeight="SemiBold" FontSize="13"
+                                           TextTrimming="CharacterEllipsis" Foreground="{DynamicResource SideMenuTextBrush}"/>
+                                <TextBlock Text="{Binding UserRole}" FontSize="12" Opacity="0.8" Foreground="{DynamicResource SideMenuTextBrush}"/>
+                            </StackPanel>
+                        </StackPanel>
+                    </Button>
+                    <Button Command="{Binding LogoutCommand}" Style="{StaticResource SideNavButton}" b:Ui.Icon="&#xE7E8;" Content="Выйти"/>
+                </StackPanel>
+
+                <ItemsControl ItemsSource="{Binding SideItems}" Focusable="False">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate DataType="{x:Type vm:NavItem}">
+                            <Button Style="{StaticResource SideNavButton}" Content="{Binding Title}" b:Ui.Icon="{Binding Icon}"
+                                    b:Ui.IsActive="{Binding IsActive}"
+                                    Command="{Binding DataContext.NavigateCommand, RelativeSource={RelativeSource AncestorType=Window}}"
+                                    CommandParameter="{Binding}"/>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </DockPanel>
+        </Border>
+
+        <!-- ===== Верхняя навигация (гость / клиент) ===== -->
+        <Border Grid.Column="1" Padding="44,14" BorderBrush="{DynamicResource BorderStrongBrush}" BorderThickness="0,0,0,1"
+                Visibility="{Binding IsSideLayout, Converter={StaticResource BoolToVis}, ConverterParameter=invert}">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <Button Command="{Binding GoHomeCommand}" Cursor="Hand" Focusable="False" ToolTip="На главную">
+                    <Button.Template>
+                        <ControlTemplate TargetType="Button">
+                            <StackPanel Orientation="Horizontal" Background="Transparent">
+                                <Image Source="/Assets/peony.png" Width="34" Height="34" Margin="0,0,10,0" VerticalAlignment="Center"
+                                       RenderOptions.BitmapScalingMode="HighQuality"/>
+                                <StackPanel VerticalAlignment="Center">
+                                    <TextBlock Text="Л А К М У С" Style="{StaticResource BrandText}"/>
+                                    <TextBlock Text="С А Л О Н   К Р А С О Т Ы" Style="{StaticResource CaptionText}" FontSize="10" Margin="2,0,0,0"/>
+                                </StackPanel>
+                            </StackPanel>
+                        </ControlTemplate>
+                    </Button.Template>
+                </Button>
+
+                <ItemsControl Grid.Column="1" ItemsSource="{Binding TopItems}" HorizontalAlignment="Center" Focusable="False">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <StackPanel Orientation="Horizontal"/>
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate DataType="{x:Type vm:NavItem}">
+                            <Button Style="{StaticResource TopNavButton}" Content="{Binding Title}" b:Ui.IsActive="{Binding IsActive}"
+                                    Command="{Binding DataContext.NavigateCommand, RelativeSource={RelativeSource AncestorType=Window}}"
+                                    CommandParameter="{Binding}"/>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+
+                <!-- Гость -->
+                <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center"
+                            Visibility="{Binding IsGuest, Converter={StaticResource BoolToVis}}">
+                    <Button Content="Войти" Style="{StaticResource SecondaryButton}" Command="{Binding LoginCommand}" Margin="0,0,10,0" MinWidth="96"/>
+                    <Button Content="Записаться" Style="{StaticResource PrimaryButton}" Command="{Binding BookCommand}" MinWidth="120"/>
+                </StackPanel>
+
+                <!-- Клиент -->
+                <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center"
+                            Visibility="{Binding IsGuest, Converter={StaticResource BoolToVis}, ConverterParameter=invert}">
+                    <Button Style="{StaticResource GhostButton}" Command="{Binding OpenProfileCommand}" Margin="0,0,8,0" ToolTip="Профиль">
+                        <StackPanel Orientation="Horizontal">
+                            <ContentControl Style="{StaticResource Avatar}" Content="{Binding UserName}" Width="32" Height="32" FontSize="12"/>
+                            <TextBlock Text="{Binding UserFirstName}" Margin="8,0,0,0" VerticalAlignment="Center" FontWeight="SemiBold"/>
+                        </StackPanel>
+                    </Button>
+                    <Button Content="Записаться" Style="{StaticResource PrimaryButton}" Command="{Binding BookCommand}" Margin="0,0,6,0"
+                            Visibility="{Binding IsClient, Converter={StaticResource BoolToVis}}"/>
+                    <Button Style="{StaticResource IconButton}" Content="&#xE7E8;" Command="{Binding LogoutCommand}" ToolTip="Выйти"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- ===== Контент ===== -->
+        <ContentControl Grid.Column="1" Grid.Row="1" Content="{Binding CurrentPage}" Focusable="False"
+                        b:Motion.TransitionContent="True"/>
+
+        <!-- Индикатор загрузки (не блокирует) -->
+        <Border Grid.Column="1" Grid.Row="1" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,14,0,0"
+                Background="{DynamicResource SurfaceBrush}" CornerRadius="18" Padding="14,7" IsHitTestVisible="False"
+                Effect="{StaticResource SoftShadow}"
+                Visibility="{Binding CurrentPage.IsBusy, Converter={StaticResource BoolToVis}, FallbackValue=Collapsed}">
+            <StackPanel Orientation="Horizontal">
+                <ContentControl Style="{StaticResource Spinner}" Width="18" Height="18"/>
+                <TextBlock Text="Загрузка…" Margin="10,0,0,0" FontSize="13" VerticalAlignment="Center"
+                           Foreground="{DynamicResource TextSecondaryBrush}"/>
+            </StackPanel>
+        </Border>
+
+        <!-- ===== Модальные диалоги ===== -->
+        <ItemsControl Grid.ColumnSpan="2" Grid.RowSpan="2" ItemsSource="{Binding Dialogs.OpenDialogs}" Focusable="False">
+            <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate>
+                    <Grid/>
+                </ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+            <ItemsControl.ItemTemplate>
+                <DataTemplate DataType="{x:Type vm:DialogViewModel}">
+                    <Grid>
+                        <Rectangle Fill="{DynamicResource OverlayBrush}" b:Motion.Entrance="Fade"/>
+                        <Border Width="{Binding DialogWidth}" b:Motion.Entrance="Zoom"
+                                HorizontalAlignment="Center" VerticalAlignment="Center" Margin="24,40"
+                                Background="{DynamicResource SurfaceBrush}" CornerRadius="22" Effect="{StaticResource PopupShadow}">
+                            <ScrollViewer VerticalScrollBarVisibility="Auto" Margin="0,4">
+                                <ContentPresenter Content="{Binding}" Margin="28,22,28,24"/>
+                            </ScrollViewer>
+                        </Border>
+                        <ContentControl Style="{StaticResource Spinner}" Width="22" Height="22" HorizontalAlignment="Center"
+                                        VerticalAlignment="Top" Margin="0,18,0,0" IsHitTestVisible="False"
+                                        Visibility="{Binding IsBusy, Converter={StaticResource BoolToVis}}"/>
+                    </Grid>
+                </DataTemplate>
+            </ItemsControl.ItemTemplate>
+        </ItemsControl>
+
+        <!-- ===== Уведомление ===== -->
+        <Border Grid.ColumnSpan="2" Grid.RowSpan="2" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,28,28"
+                MaxWidth="440" MinWidth="280" CornerRadius="14" Background="{DynamicResource SurfaceBrush}"
+                Effect="{StaticResource PopupShadow}"
+                b:Motion.Entrance="SlideLeft" b:Motion.ReplayOn="{Binding Toast}"
+                Visibility="{Binding Toast, Converter={StaticResource HasValueToVis}}">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="6"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <Border CornerRadius="14,0,0,14">
+                    <Border.Style>
+                        <Style TargetType="Border">
+                            <Setter Property="Background" Value="{DynamicResource AccentBrush}"/>
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding Toast.IsError}" Value="True">
+                                    <Setter Property="Background" Value="{DynamicResource DangerBrush}"/>
+                                </DataTrigger>
+                                <DataTrigger Binding="{Binding Toast.IsSuccess}" Value="True">
+                                    <Setter Property="Background" Value="{DynamicResource SageBrush}"/>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Border.Style>
+                </Border>
+                <TextBlock Grid.Column="1" Text="{Binding Toast.Icon}" Style="{StaticResource IconText}" FontSize="16"
+                           Margin="14,0,0,0" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                <TextBlock Grid.Column="2" Text="{Binding Toast.Message}" Style="{StaticResource WrapText}" FontSize="13"
+                           Margin="12,14,8,14" VerticalAlignment="Center"/>
+                <Button Grid.Column="3" Style="{StaticResource IconButton}" Content="&#xE711;" FontSize="10" Width="30" Height="30"
+                        Margin="0,0,8,0" Command="{Binding Dialogs.HideToastCommand}" ToolTip="Закрыть"/>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>

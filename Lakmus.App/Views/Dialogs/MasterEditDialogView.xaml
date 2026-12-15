@@ -1,0 +1,87 @@
+<UserControl x:Class="Lakmus.App.Views.Dialogs.MasterEditDialogView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:adm="clr-namespace:Lakmus.App.ViewModels.Admin"
+             xmlns:b="clr-namespace:Lakmus.App.Views.Behaviors"
+             mc:Ignorable="d"
+             d:DataContext="{d:DesignInstance Type=adm:MasterEditDialogViewModel}">
+    <StackPanel>
+        <Grid>
+            <StackPanel Margin="0,0,40,0">
+                <TextBlock Text="{Binding DialogTitle}" Style="{StaticResource H2}" FontSize="22"/>
+                <TextBlock Text="{Binding Subtitle}" Style="{StaticResource WrapText}" FontSize="13" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,4,0,0"/>
+            </StackPanel>
+            <Button Style="{StaticResource IconButton}" Content="&#xE711;" FontSize="11" Width="32" Height="32" HorizontalAlignment="Right"
+                    VerticalAlignment="Top" Command="{Binding CancelCommand}" ToolTip="Закрыть" IsCancel="True"/>
+        </Grid>
+
+        <Border Style="{StaticResource ErrorBanner}" Margin="0,14,0,0" Visibility="{Binding Error, Converter={StaticResource HasValueToVis}}">
+            <TextBlock Text="{Binding Error}" Style="{StaticResource WrapText}" Foreground="{DynamicResource DangerBrush}" FontSize="13"/>
+        </Border>
+
+        <!-- Данные сотрудника (при создании и редактировании; пароль — только при создании) -->
+        <Grid Margin="0,16,0,0" Visibility="{Binding ShowDetails, Converter={StaticResource BoolToVis}}">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="16"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+            <StackPanel>
+                <TextBlock Text="ФИО" Style="{StaticResource FieldLabel}"/>
+                <TextBox Text="{Binding FullName, UpdateSourceTrigger=PropertyChanged}" b:Ui.Placeholder="Имя Фамилия" MaxLength="150"/>
+                <TextBlock Text="{Binding FullNameError}" Style="{StaticResource ErrorText}" Visibility="{Binding FullNameError, Converter={StaticResource HasValueToVis}}"/>
+            </StackPanel>
+            <StackPanel Grid.Column="2">
+                <TextBlock Text="Специализация" Style="{StaticResource FieldLabel}"/>
+                <TextBox Text="{Binding Specialization, UpdateSourceTrigger=PropertyChanged}" b:Ui.Placeholder="Например: стилист-парикмахер" MaxLength="100"/>
+                <TextBlock Text="{Binding SpecializationError}" Style="{StaticResource ErrorText}" Visibility="{Binding SpecializationError, Converter={StaticResource HasValueToVis}}"/>
+            </StackPanel>
+            <StackPanel Grid.Row="1" Margin="0,12,0,0">
+                <TextBlock Text="Телефон (логин)" Style="{StaticResource FieldLabel}"/>
+                <TextBox Text="{Binding Phone, UpdateSourceTrigger=PropertyChanged}" b:Ui.Icon="&#xE717;" MaxLength="18"/>
+                <TextBlock Text="{Binding PhoneError}" Style="{StaticResource ErrorText}" Visibility="{Binding PhoneError, Converter={StaticResource HasValueToVis}}"/>
+            </StackPanel>
+            <StackPanel Grid.Row="1" Grid.Column="2" Margin="0,12,0,0" Visibility="{Binding IsNew, Converter={StaticResource BoolToVis}}">
+                <TextBlock Text="Пароль" Style="{StaticResource FieldLabel}"/>
+                <PasswordBox b:PasswordBoxAssistant.BoundPassword="{Binding Password, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                             b:Ui.Placeholder="Не меньше 6 символов" MaxLength="100"/>
+                <TextBlock Text="{Binding PasswordError}" Style="{StaticResource ErrorText}" Visibility="{Binding PasswordError, Converter={StaticResource HasValueToVis}}"/>
+            </StackPanel>
+        </Grid>
+
+        <TextBlock Text="Услуги мастера" Style="{StaticResource FieldLabel}" Margin="2,18,0,8"/>
+        <Border Background="{DynamicResource SurfaceMutedBrush}" CornerRadius="12" Padding="14,10" MaxHeight="260">
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <ItemsControl ItemsSource="{Binding Services}" Focusable="False">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <UniformGrid Columns="2"/>
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate DataType="{x:Type adm:SelectableService}">
+                            <CheckBox IsChecked="{Binding IsSelected}" Margin="0,5,10,5">
+                                <StackPanel>
+                                    <TextBlock Text="{Binding Service.Name}" FontSize="13"/>
+                                    <TextBlock Text="{Binding Service.CategoryName}" Style="{StaticResource CaptionText}" FontSize="11"/>
+                                </StackPanel>
+                            </CheckBox>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </ScrollViewer>
+        </Border>
+
+        <Border Style="{StaticResource Divider}" Margin="0,20,0,14"/>
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button Content="Отмена" Style="{StaticResource SecondaryButton}" Command="{Binding CancelCommand}" Margin="0,0,10,0"/>
+            <Button Content="Сохранить" Style="{StaticResource SageButton}" Command="{Binding SaveCommand}"/>
+        </StackPanel>
+    </StackPanel>
+</UserControl>
